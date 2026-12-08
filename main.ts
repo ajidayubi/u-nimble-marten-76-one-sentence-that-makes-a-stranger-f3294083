@@ -24,6 +24,10 @@ if (SENTENCE.trim() !== SENTENCE) {
 if (!isOneSentence(SENTENCE)) {
   throw new Error("sentence must be exactly one sentence");
 }
+// The brief forbids links and wallet addresses: refuse either outright.
+if (/https?:\/\/|www\.|\b0x[0-9a-fA-F]{20,}\b/.test(SENTENCE)) {
+  throw new Error("sentence must contain no links or wallet addresses");
+}
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", SENTENCE, "utf8");
